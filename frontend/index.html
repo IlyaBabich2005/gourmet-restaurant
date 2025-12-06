@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Restaurant - Премиальная кухня</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Gourmet</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Главная</a>
+                <a href="#menu" class="nav-link">Меню</a>
+                <a href="#about" class="nav-link">О нас</a>
+                <a href="#reservation" class="nav-link">Бронирование</a>
+                <a href="#reviews" class="nav-link">Отзывы</a>
+                <a href="#contact" class="nav-link">Контакты</a>
+                
+                <div class="nav-user-actions">
+                    <button class="cart-icon" onclick="app.toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                    
+                    <div class="user-dropdown">
+                        <button class="user-btn" id="userBtn">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <div id="userMenu">
+                                <a href="#" onclick="openLoginModal()">Войти</a>
+                                <a href="#" onclick="openRegisterModal()">Регистрация</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Боковая панель корзины -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Ваш заказ</h3>
+            <button class="close-cart" onclick="app.toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-total">
+            <strong>Итого: <span id="cartTotal">0</span> руб.</strong>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="openOrderModal()">Оформить заказ</button>
+    </div>
+
+    <!-- Главная секция -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Gourmet Restaurant</h1>
+            <p class="hero-subtitle">Искусство вкуса в каждом блюде</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="app.scrollToSection('menu')">Посмотреть меню</button>
+                <button class="btn btn-secondary" onclick="app.scrollToSection('reservation')">Забронировать стол</button>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- Меню -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Наше меню</h2>
+            <div class="category-filters">
+                <button class="filter-btn active" data-category="all">Все</button>
+                <button class="filter-btn" data-category="main">Основные блюда</button>
+                <button class="filter-btn" data-category="salads">Салаты</button>
+                <button class="filter-btn" data-category="desserts">Десерты</button>
+                <button class="filter-btn" data-category="drinks">Напитки</button>
+            </div>
+            <div class="menu-grid" id="menuGrid">
+                <!-- Меню будет загружено через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- О ресторане -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">О нашем ресторане</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Gourmet Restaurant — это место, где встречаются изысканная кухня, уютная атмосфера и безупречный сервис. Наш шеф-повар создает уникальные блюда, сочетающие традиционные рецепты с современными тенденциями.</p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-utensils"></i>
+                            <span>Свежие продукты ежедневно</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-wine-glass-alt"></i>
+                            <span>Эксклюзивная винная карта</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-music"></i>
+                            <span>Живая музыка по выходным</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-restaurant"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Бронирование -->
+    <section id="reservation" class="reservation-section">
+        <div class="container">
+            <h2 class="section-title">Бронирование стола</h2>
+            <form class="reservation-form" id="reservationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" placeholder="Ваше имя" required id="reservationName" data-validate="name" autocomplete="off">
+                        <span class="validation-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required id="reservationEmail" data-validate="email" autocomplete="off">
+                        <span class="validation-message"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="tel" placeholder="Телефон (+375XXXXXXXXX)" required id="reservationPhone" data-validate="phone" autocomplete="off">
+                        <span class="validation-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" placeholder="Количество гостей" min="1" max="20" required id="reservationGuests" data-validate="guests" autocomplete="off">
+                        <span class="validation-message"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="date" required id="reservationDate" data-validate="date" autocomplete="off">
+                        <span class="validation-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="time" required id="reservationTime" data-validate="time" autocomplete="off">
+                        <span class="validation-message"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Дополнительные пожелания..." id="reservationNotes" autocomplete="off"></textarea>
+                </div>
+                <div class="availability-check" id="availabilityCheck"></div>
+                <button type="submit" class="btn btn-primary">Забронировать стол</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="reviews" class="reviews-section">
+        <div class="container">
+            <h2 class="section-title">Отзывы наших гостей</h2>
+            <div class="reviews-grid" id="reviewsGrid">
+                <!-- Отзывы будут загружены через JavaScript -->
+            </div>
+            <div class="add-review-section">
+                <h3>Оставить отзыв</h3>
+                <form id="feedbackForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" placeholder="Ваше имя" required id="feedbackName" data-validate="name" autocomplete="off">
+                            <span class="validation-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email" required id="feedbackEmail" data-validate="email" autocomplete="off">
+                            <span class="validation-message"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Ваш отзыв (минимум 10 символов)..." required id="feedbackMessage" data-validate="text" autocomplete="off"></textarea>
+                        <span class="validation-message"></span>
+                    </div>
+                    <div class="rating">
+                        <span>Оценка:</span>
+                        <div class="stars">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>ул. Гурмэ, 123, Минск</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+375 (29) 123-45-67</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Ежедневно: 10:00 - 22:00</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@gourmet.by</span>
+                    </div>
+                </div>
+                <div class="restaurant-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-utensils fa-3x"></i>
+                        <p>Наш уютный интерьер</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Gourmet Restaurant. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Модальные окна -->
+    
+    <!-- Окно входа -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h3>Вход в аккаунт</h3>
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required id="loginEmail" data-validate="email" autocomplete="off">
+                    <span class="validation-message"></span>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Пароль" required id="loginPassword" autocomplete="off">
+                    <span class="validation-message"></span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Войти</button>
+            </form>
+            <p class="auth-switch">Нет аккаунта? <a href="#" onclick="switchToRegister()">Зарегистрироваться</a></p>
+        </div>
+    </div>
+
+    <!-- Окно регистрации -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegisterModal()">&times;</span>
+            <h3>Регистрация</h3>
+            <form id="registerForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Имя" required id="registerName" data-validate="name" autocomplete="off">
+                    <span class="validation-message"></span>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required id="registerEmail" data-validate="email" autocomplete="off">
+                    <span class="validation-message"></span>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Телефон (+375XXXXXXXXX)" required id="registerPhone" data-validate="phone" autocomplete="off">
+                    <span class="validation-message"></span>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Пароль" required id="registerPassword" autocomplete="off">
+                    <span class="validation-message"></span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Зарегистрироваться</button>
+            </form>
+            <p class="auth-switch">Уже есть аккаунт? <a href="#" onclick="switchToLogin()">Войти</a></p>
+        </div>
+    </div>
+
+    <!-- Окно заказа -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeOrderModal()">&times;</span>
+            <h3>Оформление заказа</h3>
+            <form id="orderForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Ваше имя" required id="orderName" data-validate="name" autocomplete="off">
+                    <span class="validation-message"></span>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required id="orderEmail" data-validate="email" autocomplete="off">
+                    <span class="validation-message"></span>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Телефон (+375XXXXXXXXX)" required id="orderPhone" data-validate="phone" autocomplete="off">
+                    <span class="validation-message"></span>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Адрес доставки" id="orderAddress" autocomplete="off"></textarea>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Примечания к заказу" id="orderNotes" autocomplete="off"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Подтвердить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Окно профиля -->
+    <div id="profileModal" class="modal profile-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeProfileModal()">&times;</span>
+            <h3>Мой профиль</h3>
+            <div class="profile-tabs">
+                <button class="tab-btn active" onclick="openProfileTab('info')">Информация</button>
+                <button class="tab-btn" onclick="openProfileTab('orders')">Мои заказы</button>
+                <button class="tab-btn" onclick="openProfileTab('reservations')">Бронирования</button>
+                <button class="tab-btn" onclick="openProfileTab('reviews')">Мои отзывы</button>
+            </div>
+            
+            <div id="profileInfo" class="profile-tab-content">
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label>Имя:</label>
+                        <input type="text" id="profileName" data-validate="name" autocomplete="off">
+                        <span class="validation-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="profileEmail" data-validate="email" autocomplete="off">
+                        <span class="validation-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон:</label>
+                        <input type="tel" id="profilePhone" data-validate="phone" autocomplete="off">
+                        <span class="validation-message"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                </form>
+            </div>
+            
+            <div id="profileOrders" class="profile-tab-content" style="display: none;">
+                <div class="profile-list" id="profileOrdersList"></div>
+            </div>
+            
+            <div id="profileReservations" class="profile-tab-content" style="display: none;">
+                <div class="profile-list" id="profileReservationsList"></div>
+            </div>
+            
+            <div id="profileReviews" class="profile-tab-content" style="display: none;">
+                <div class="profile-list" id="profileReviewsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

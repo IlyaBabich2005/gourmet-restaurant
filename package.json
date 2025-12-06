@@ -1,0 +1,22 @@
+{
+  "name": "gourmet-restaurant",
+  "version": "1.0.0",
+  "description": "Gourmet Restaurant Website with Admin Panel",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "cors": "^2.8.5",
+    "bcryptjs": "^2.4.3",
+    "uuid": "^9.0.1",
+    "multer": "^1.4.4"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

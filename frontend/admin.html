@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ панель - Gourmet Restaurant</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-panel">
+        <header class="admin-header">
+            <div class="admin-header-content">
+                <h1><i class="fas fa-cog"></i> Панель администратора</h1>
+                <div class="admin-user">
+                    <span id="adminUserName">Загрузка...</span>
+                    <button class="btn btn-secondary" onclick="logoutAdmin()">
+                        <i class="fas fa-sign-out-alt"></i> Выйти
+                    </button>
+                    <a href="/" class="btn btn-primary">
+                        <i class="fas fa-home"></i> На сайт
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <nav class="admin-nav">
+            <div class="admin-nav-menu">
+                <button class="admin-nav-link active" data-section="orders">
+                    <i class="fas fa-shopping-cart"></i> Заказы
+                </button>
+                <button class="admin-nav-link" data-section="reservations">
+                    <i class="fas fa-calendar-alt"></i> Бронирования
+                </button>
+                <button class="admin-nav-link" data-section="feedback">
+                    <i class="fas fa-comments"></i> Отзывы
+                </button>
+                <button class="admin-nav-link" data-section="menu">
+                    <i class="fas fa-utensils"></i> Меню
+                </button>
+                <button class="admin-nav-link" data-section="users">
+                    <i class="fas fa-users"></i> Пользователи
+                </button>
+                <button class="admin-nav-link" data-section="settings">
+                    <i class="fas fa-cogs"></i> Настройки
+                </button>
+            </div>
+        </nav>
+
+        <main class="admin-content">
+            <!-- Секция заказов -->
+            <section id="orders-section" class="admin-section active">
+                <div class="section-header">
+                    <h2>Управление заказами</h2>
+                    <div class="section-filters">
+                        <select id="orderStatusFilter">
+                            <option value="all">Все статусы</option>
+                            <option value="pending">Ожидание</option>
+                            <option value="confirmed">Подтверждено</option>
+                            <option value="completed">Завершено</option>
+                            <option value="delivered">Доставлен</option>
+                            <option value="cancelled">Отменено</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin-list" id="ordersList">
+                    <div class="loading">Загрузка заказов...</div>
+                </div>
+            </section>
+
+            <!-- Секция бронирований -->
+            <section id="reservations-section" class="admin-section">
+                <div class="section-header">
+                    <h2>Управление бронированиями</h2>
+                    <div class="section-filters">
+                        <select id="reservationStatusFilter">
+                            <option value="all">Все статусы</option>
+                            <option value="pending">Ожидание</option>
+                            <option value="confirmed">Подтверждено</option>
+                            <option value="completed">Завершено</option>
+                            <option value="cancelled">Отменено</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin-list" id="reservationsList">
+                    <div class="loading">Загрузка бронирований...</div>
+                </div>
+            </section>
+
+            <!-- Секция отзывов -->
+            <section id="feedback-section" class="admin-section">
+                <div class="section-header">
+                    <h2>Управление отзывами</h2>
+                </div>
+                <div class="admin-list" id="feedbackList">
+                    <div class="loading">Загрузка отзывов...</div>
+                </div>
+            </section>
+
+            <!-- Секция меню -->
+            <section id="menu-section" class="admin-section">
+                <div class="section-header">
+                    <h2>Управление меню</h2>
+                    <button class="btn btn-primary" onclick="openAddMenuItemModal()">
+                        <i class="fas fa-plus"></i> Добавить блюдо
+                    </button>
+                </div>
+                <div class="admin-list" id="menuList">
+                    <div class="loading">Загрузка меню...</div>
+                </div>
+            </section>
+
+            <!-- Секция пользователей -->
+            <section id="users-section" class="admin-section">
+                <div class="section-header">
+                    <h2>Управление пользователями</h2>
+                    <button class="btn btn-primary" onclick="openAddAdminModal()">
+                        <i class="fas fa-plus"></i> Добавить администратора
+                    </button>
+                </div>
+                <div class="admin-list" id="usersList">
+                    <div class="loading">Загрузка пользователей...</div>
+                </div>
+            </section>
+
+            <!-- Секция настроек -->
+            <section id="settings-section" class="admin-section">
+                <div class="section-header">
+                    <h2>Настройки ресторана</h2>
+                </div>
+                <form id="settingsForm" class="settings-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Время открытия:</label>
+                            <input type="time" id="openingTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Время закрытия:</label>
+                            <input type="time" id="closingTime" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Количество столов:</label>
+                            <input type="number" id="maxTables" min="1" max="50" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Макс. гостей за столом:</label>
+                            <input type="number" id="maxGuests" min="1" max="20" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Сохранить настройки</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- Модальные окна для админ-панели -->
+    
+    <!-- Окно добавления блюда -->
+    <div id="addMenuItemModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddMenuItemModal()">&times;</span>
+            <h3>Добавить блюдо</h3>
+            <form id="addMenuItemForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <input type="text" placeholder="Название блюда" required id="itemName">
+                    <span class="validation-message"></span>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Описание" required id="itemDescription"></textarea>
+                    <span class="validation-message"></span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="number" placeholder="Цена" step="0.01" required id="itemPrice">
+                        <span class="validation-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <select id="itemCategory" required>
+                            <option value="">Категория</option>
+                            <option value="main">Основные блюда</option>
+                            <option value="salads">Салаты</option>
+                            <option value="desserts">Десерты</option>
+                            <option value="drinks">Напитки</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Изображение блюда:</label>
+                    <input type="file" id="itemImage" accept="image/*">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Добавить блюдо</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Окно добавления администратора -->
+    <div id="addAdminModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddAdminModal()">&times;</span>
+            <h3>Добавить администратора</h3>
+            <form id="addAdminForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Имя" required id="adminName">
+                    <span class="validation-message"></span>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required id="adminNewEmail">
+                    <span class="validation-message"></span>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Телефон (+375XXXXXXXXX)" required id="adminPhone">
+                    <span class="validation-message"></span>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Пароль" required id="adminNewPassword">
+                    <span class="validation-message"></span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Добавить администратора</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Окно редактирования блюда -->
+    <div id="editMenuItemModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditMenuItemModal()">&times;</span>
+            <h3>Редактировать блюдо</h3>
+            <form id="editMenuItemForm" enctype="multipart/form-data">
+                <input type="hidden" id="editItemId">
+                <div class="form-group">
+                    <input type="text" placeholder="Название блюда" required id="editItemName">
+                    <span class="validation-message"></span>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Описание" required id="editItemDescription"></textarea>
+                    <span class="validation-message"></span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="number" placeholder="Цена" step="0.01" required id="editItemPrice">
+                        <span class="validation-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <select id="editItemCategory" required>
+                            <option value="main">Основные блюда</option>
+                            <option value="salads">Салаты</option>
+                            <option value="desserts">Десерты</option>
+                            <option value="drinks">Напитки</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="editItemAvailable"> Доступно для заказа
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Изображение блюда:</label>
+                    <input type="file" id="editItemImage" accept="image/*">
+                    <div id="currentImage" style="margin-top: 0.5rem;"></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Сохранить изменения</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
