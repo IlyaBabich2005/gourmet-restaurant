@@ -1,0 +1,31 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /images/uploads/
+
+Sitemap: https://gourmet-restaurant.onrender.com/sitemap.xml
+
+# Оптимизация для поисковых систем
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Crawl-delay: 1
+
+User-agent: YandexBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Crawl-delay: 1
+
+User-agent: bingbot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Crawl-delay: 1
+
+# Host
+Host: https://gourmet-restaurant.onrender.com
+
+# Clean-param: ref /search/

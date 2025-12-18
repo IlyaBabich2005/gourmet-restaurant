@@ -1,59 +1,84 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru-RU">
 <head>
+    <!-- Основные мета-теги -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Админ панель - Gourmet Restaurant</title>
-    <link rel="stylesheet" href="css/admin.css">
+    <title>Панель администратора - Gourmet Restaurant</title>
+    <meta name="description" content="Панель управления рестораном Gourmet. Управление заказами, бронированиями, меню и отзывами.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="Gourmet Restaurant">
+    
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="mask-icon" href="/images/favicon/safari-pinned-tab.svg" color="#d4af37">
+    <meta name="msapplication-TileColor" content="#2c3e50">
+    <meta name="theme-color" content="#2c3e50">
+    
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Основной CSS -->
+    <link rel="stylesheet" href="css/admin.css">
+    
+    <!-- Предзагрузка -->
+    <link rel="preload" href="css/admin.css" as="style">
+    <link rel="preload" href="js/admin.js" as="script">
 </head>
 <body>
     <div class="admin-panel">
-        <header class="admin-header">
+        <header class="admin-header" role="banner">
             <div class="admin-header-content">
-                <h1><i class="fas fa-cog"></i> Панель администратора</h1>
+                <h1><i class="fas fa-cog" aria-hidden="true"></i> Панель администратора</h1>
                 <div class="admin-user">
                     <span id="adminUserName">Загрузка...</span>
-                    <button class="btn btn-secondary" onclick="logoutAdmin()">
-                        <i class="fas fa-sign-out-alt"></i> Выйти
+                    <button class="btn btn-secondary" onclick="logoutAdmin()" aria-label="Выйти из системы">
+                        <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Выйти
                     </button>
-                    <a href="/" class="btn btn-primary">
-                        <i class="fas fa-home"></i> На сайт
+                    <a href="/" class="btn btn-primary" aria-label="Вернуться на сайт">
+                        <i class="fas fa-home" aria-hidden="true"></i> На сайт
                     </a>
                 </div>
             </div>
         </header>
 
-        <nav class="admin-nav">
+        <nav class="admin-nav" role="navigation" aria-label="Панель администратора">
             <div class="admin-nav-menu">
-                <button class="admin-nav-link active" data-section="orders">
-                    <i class="fas fa-shopping-cart"></i> Заказы
+                <button class="admin-nav-link active" data-section="orders" aria-label="Управление заказами">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i> Заказы
                 </button>
-                <button class="admin-nav-link" data-section="reservations">
-                    <i class="fas fa-calendar-alt"></i> Бронирования
+                <button class="admin-nav-link" data-section="reservations" aria-label="Управление бронированиями">
+                    <i class="fas fa-calendar-alt" aria-hidden="true"></i> Бронирования
                 </button>
-                <button class="admin-nav-link" data-section="feedback">
-                    <i class="fas fa-comments"></i> Отзывы
+                <button class="admin-nav-link" data-section="feedback" aria-label="Управление отзывами">
+                    <i class="fas fa-comments" aria-hidden="true"></i> Отзывы
                 </button>
-                <button class="admin-nav-link" data-section="menu">
-                    <i class="fas fa-utensils"></i> Меню
+                <button class="admin-nav-link" data-section="menu" aria-label="Управление меню">
+                    <i class="fas fa-utensils" aria-hidden="true"></i> Меню
                 </button>
-                <button class="admin-nav-link" data-section="users">
-                    <i class="fas fa-users"></i> Пользователи
+                <button class="admin-nav-link" data-section="users" aria-label="Управление пользователями">
+                    <i class="fas fa-users" aria-hidden="true"></i> Пользователи
                 </button>
-                <button class="admin-nav-link" data-section="settings">
-                    <i class="fas fa-cogs"></i> Настройки
+                <button class="admin-nav-link" data-section="settings" aria-label="Настройки ресторана">
+                    <i class="fas fa-cogs" aria-hidden="true"></i> Настройки
                 </button>
             </div>
         </nav>
 
-        <main class="admin-content">
+        <main class="admin-content" role="main">
             <!-- Секция заказов -->
-            <section id="orders-section" class="admin-section active">
+            <section id="orders-section" class="admin-section active" role="region" aria-label="Секция заказов">
                 <div class="section-header">
                     <h2>Управление заказами</h2>
                     <div class="section-filters">
-                        <select id="orderStatusFilter">
+                        <label for="orderStatusFilter" class="visually-hidden">Фильтр по статусу заказа</label>
+                        <select id="orderStatusFilter" aria-label="Фильтр статусов заказов">
                             <option value="all">Все статусы</option>
                             <option value="pending">Ожидание</option>
                             <option value="confirmed">Подтверждено</option>
@@ -63,17 +88,18 @@
                         </select>
                     </div>
                 </div>
-                <div class="admin-list" id="ordersList">
+                <div class="admin-list" id="ordersList" role="list" aria-label="Список заказов">
                     <div class="loading">Загрузка заказов...</div>
                 </div>
             </section>
 
             <!-- Секция бронирований -->
-            <section id="reservations-section" class="admin-section">
+            <section id="reservations-section" class="admin-section" role="region" aria-label="Секция бронирований" hidden>
                 <div class="section-header">
                     <h2>Управление бронированиями</h2>
                     <div class="section-filters">
-                        <select id="reservationStatusFilter">
+                        <label for="reservationStatusFilter" class="visually-hidden">Фильтр по статусу бронирования</label>
+                        <select id="reservationStatusFilter" aria-label="Фильтр статусов бронирований">
                             <option value="all">Все статусы</option>
                             <option value="pending">Ожидание</option>
                             <option value="confirmed">Подтверждено</option>
@@ -82,71 +108,71 @@
                         </select>
                     </div>
                 </div>
-                <div class="admin-list" id="reservationsList">
+                <div class="admin-list" id="reservationsList" role="list" aria-label="Список бронирований">
                     <div class="loading">Загрузка бронирований...</div>
                 </div>
             </section>
 
             <!-- Секция отзывов -->
-            <section id="feedback-section" class="admin-section">
+            <section id="feedback-section" class="admin-section" role="region" aria-label="Секция отзывов" hidden>
                 <div class="section-header">
                     <h2>Управление отзывами</h2>
                 </div>
-                <div class="admin-list" id="feedbackList">
+                <div class="admin-list" id="feedbackList" role="list" aria-label="Список отзывов">
                     <div class="loading">Загрузка отзывов...</div>
                 </div>
             </section>
 
             <!-- Секция меню -->
-            <section id="menu-section" class="admin-section">
+            <section id="menu-section" class="admin-section" role="region" aria-label="Секция меню" hidden>
                 <div class="section-header">
                     <h2>Управление меню</h2>
-                    <button class="btn btn-primary" onclick="openAddMenuItemModal()">
-                        <i class="fas fa-plus"></i> Добавить блюдо
+                    <button class="btn btn-primary" onclick="openAddMenuItemModal()" aria-label="Добавить новое блюдо">
+                        <i class="fas fa-plus" aria-hidden="true"></i> Добавить блюдо
                     </button>
                 </div>
-                <div class="admin-list" id="menuList">
+                <div class="admin-list" id="menuList" role="list" aria-label="Список блюд">
                     <div class="loading">Загрузка меню...</div>
                 </div>
             </section>
 
             <!-- Секция пользователей -->
-            <section id="users-section" class="admin-section">
+            <section id="users-section" class="admin-section" role="region" aria-label="Секция пользователей" hidden>
                 <div class="section-header">
                     <h2>Управление пользователями</h2>
-                    <button class="btn btn-primary" onclick="openAddAdminModal()">
-                        <i class="fas fa-plus"></i> Добавить администратора
+                    <button class="btn btn-primary" onclick="openAddAdminModal()" aria-label="Добавить администратора">
+                        <i class="fas fa-plus" aria-hidden="true"></i> Добавить администратора
                     </button>
                 </div>
-                <div class="admin-list" id="usersList">
+                <div class="admin-list" id="usersList" role="list" aria-label="Список пользователей">
                     <div class="loading">Загрузка пользователей...</div>
                 </div>
             </section>
 
             <!-- Секция настроек -->
-            <section id="settings-section" class="admin-section">
+            <section id="settings-section" class="admin-section" role="region" aria-label="Секция настроек" hidden>
                 <div class="section-header">
                     <h2>Настройки ресторана</h2>
                 </div>
-                <form id="settingsForm" class="settings-form">
+                <form id="settingsForm" class="settings-form" aria-label="Форма настроек ресторана">
                     <div class="form-row">
                         <div class="form-group">
-                            <label>Время открытия:</label>
-                            <input type="time" id="openingTime" required>
+                            <label for="openingTime">Время открытия:</label>
+                            <input type="time" id="openingTime" required aria-label="Время открытия ресторана">
                         </div>
                         <div class="form-group">
-                            <label>Время закрытия:</label>
-                            <input type="time" id="closingTime" required>
+                            <label for="closingTime">Время закрытия:</label>
+                            <input type="time" id="closingTime" required aria-label="Время закрытия ресторана">
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label>Количество столов:</label>
-                            <input type="number" id="maxTables" min="1" max="50" required>
+                            <label for="maxTables">Количество столов:</label>
+                            <input type="number" id="maxTables" min="1" max="50" required aria-label="Максимальное количество столов">
                         </div>
                         <div class="form-group">
-                            <label>Макс. гостей за столом:</label>
-                            <input type="number" id="maxGuests" min="1" max="20" required>
+                            <label for="maxGuests">Макс. гостей за столом:</label>
+                            <input type="number" id="maxGuests" min="1" max="20" required aria-label="Максимальное количество гостей за столом">
                         </div>
                     </div>
                     <button type="submit" class="btn btn-primary">Сохранить настройки</button>
@@ -158,26 +184,30 @@
     <!-- Модальные окна для админ-панели -->
     
     <!-- Окно добавления блюда -->
-    <div id="addMenuItemModal" class="modal">
+    <div id="addMenuItemModal" class="modal" role="dialog" aria-label="Добавить блюдо" aria-modal="true">
         <div class="modal-content">
-            <span class="close" onclick="closeAddMenuItemModal()">&times;</span>
+            <span class="close" onclick="closeAddMenuItemModal()" aria-label="Закрыть окно">&times;</span>
             <h3>Добавить блюдо</h3>
-            <form id="addMenuItemForm" enctype="multipart/form-data">
+            <form id="addMenuItemForm" enctype="multipart/form-data" aria-label="Форма добавления блюда">
                 <div class="form-group">
-                    <input type="text" placeholder="Название блюда" required id="itemName">
+                    <label for="itemName" class="visually-hidden">Название блюда</label>
+                    <input type="text" placeholder="Название блюда" required id="itemName" aria-label="Название блюда">
                     <span class="validation-message"></span>
                 </div>
                 <div class="form-group">
-                    <textarea placeholder="Описание" required id="itemDescription"></textarea>
+                    <label for="itemDescription" class="visually-hidden">Описание блюда</label>
+                    <textarea placeholder="Описание" required id="itemDescription" aria-label="Описание блюда"></textarea>
                     <span class="validation-message"></span>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <input type="number" placeholder="Цена" step="0.01" required id="itemPrice">
+                        <label for="itemPrice" class="visually-hidden">Цена блюда</label>
+                        <input type="number" placeholder="Цена" step="0.01" required id="itemPrice" aria-label="Цена блюда">
                         <span class="validation-message"></span>
                     </div>
                     <div class="form-group">
-                        <select id="itemCategory" required>
+                        <label for="itemCategory" class="visually-hidden">Категория блюда</label>
+                        <select id="itemCategory" required aria-label="Категория блюда">
                             <option value="">Категория</option>
                             <option value="main">Основные блюда</option>
                             <option value="salads">Салаты</option>
@@ -187,8 +217,8 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>Изображение блюда:</label>
-                    <input type="file" id="itemImage" accept="image/*">
+                    <label for="itemImage">Изображение блюда:</label>
+                    <input type="file" id="itemImage" accept="image/*" aria-label="Загрузить изображение блюда">
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">Добавить блюдо</button>
             </form>
@@ -196,25 +226,29 @@
     </div>
 
     <!-- Окно добавления администратора -->
-    <div id="addAdminModal" class="modal">
+    <div id="addAdminModal" class="modal" role="dialog" aria-label="Добавить администратора" aria-modal="true">
         <div class="modal-content">
-            <span class="close" onclick="closeAddAdminModal()">&times;</span>
+            <span class="close" onclick="closeAddAdminModal()" aria-label="Закрыть окно">&times;</span>
             <h3>Добавить администратора</h3>
-            <form id="addAdminForm">
+            <form id="addAdminForm" aria-label="Форма добавления администратора">
                 <div class="form-group">
-                    <input type="text" placeholder="Имя" required id="adminName">
+                    <label for="adminName" class="visually-hidden">Имя администратора</label>
+                    <input type="text" placeholder="Имя" required id="adminName" aria-label="Имя администратора">
                     <span class="validation-message"></span>
                 </div>
                 <div class="form-group">
-                    <input type="email" placeholder="Email" required id="adminNewEmail">
+                    <label for="adminNewEmail" class="visually-hidden">Email администратора</label>
+                    <input type="email" placeholder="Email" required id="adminNewEmail" aria-label="Email администратора">
                     <span class="validation-message"></span>
                 </div>
                 <div class="form-group">
-                    <input type="tel" placeholder="Телефон (+375XXXXXXXXX)" required id="adminPhone">
+                    <label for="adminPhone" class="visually-hidden">Телефон администратора</label>
+                    <input type="tel" placeholder="Телефон (+375XXXXXXXXX)" required id="adminPhone" aria-label="Телефон администратора">
                     <span class="validation-message"></span>
                 </div>
                 <div class="form-group">
-                    <input type="password" placeholder="Пароль" required id="adminNewPassword">
+                    <label for="adminNewPassword" class="visually-hidden">Пароль администратора</label>
+                    <input type="password" placeholder="Пароль" required id="adminNewPassword" aria-label="Пароль администратора">
                     <span class="validation-message"></span>
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">Добавить администратора</button>
@@ -223,27 +257,31 @@
     </div>
 
     <!-- Окно редактирования блюда -->
-    <div id="editMenuItemModal" class="modal">
+    <div id="editMenuItemModal" class="modal" role="dialog" aria-label="Редактировать блюдо" aria-modal="true">
         <div class="modal-content">
-            <span class="close" onclick="closeEditMenuItemModal()">&times;</span>
+            <span class="close" onclick="closeEditMenuItemModal()" aria-label="Закрыть окно">&times;</span>
             <h3>Редактировать блюдо</h3>
-            <form id="editMenuItemForm" enctype="multipart/form-data">
+            <form id="editMenuItemForm" enctype="multipart/form-data" aria-label="Форма редактирования блюда">
                 <input type="hidden" id="editItemId">
                 <div class="form-group">
-                    <input type="text" placeholder="Название блюда" required id="editItemName">
+                    <label for="editItemName" class="visually-hidden">Название блюда</label>
+                    <input type="text" placeholder="Название блюда" required id="editItemName" aria-label="Название блюда">
                     <span class="validation-message"></span>
                 </div>
                 <div class="form-group">
-                    <textarea placeholder="Описание" required id="editItemDescription"></textarea>
+                    <label for="editItemDescription" class="visually-hidden">Описание блюда</label>
+                    <textarea placeholder="Описание" required id="editItemDescription" aria-label="Описание блюда"></textarea>
                     <span class="validation-message"></span>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <input type="number" placeholder="Цена" step="0.01" required id="editItemPrice">
+                        <label for="editItemPrice" class="visually-hidden">Цена блюда</label>
+                        <input type="number" placeholder="Цена" step="0.01" required id="editItemPrice" aria-label="Цена блюда">
                         <span class="validation-message"></span>
                     </div>
                     <div class="form-group">
-                        <select id="editItemCategory" required>
+                        <label for="editItemCategory" class="visually-hidden">Категория блюда</label>
+                        <select id="editItemCategory" required aria-label="Категория блюда">
                             <option value="main">Основные блюда</option>
                             <option value="salads">Салаты</option>
                             <option value="desserts">Десерты</option>
@@ -252,13 +290,13 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>
-                        <input type="checkbox" id="editItemAvailable"> Доступно для заказа
+                    <label for="editItemAvailable">
+                        <input type="checkbox" id="editItemAvailable" aria-label="Доступно для заказа"> Доступно для заказа
                     </label>
                 </div>
                 <div class="form-group">
-                    <label>Изображение блюда:</label>
-                    <input type="file" id="editItemImage" accept="image/*">
+                    <label for="editItemImage">Изображение блюда:</label>
+                    <input type="file" id="editItemImage" accept="image/*" aria-label="Загрузить новое изображение блюда">
                     <div id="currentImage" style="margin-top: 0.5rem;"></div>
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">Сохранить изменения</button>

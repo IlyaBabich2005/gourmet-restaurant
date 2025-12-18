@@ -893,6 +893,30 @@ app.get('*', (req, res) => {
   res.sendFile(join(__dirname, 'frontend', 'index.html'));
 });
 
+// Обслуживание robots.txt
+app.get('/robots.txt', (req, res) => {
+    res.sendFile(join(__dirname, 'frontend', 'robots.txt'));
+});
+
+// Обслуживание sitemap.xml
+app.get('/sitemap.xml', (req, res) => {
+    res.sendFile(join(__dirname, 'frontend', 'sitemap.xml'));
+});
+
+// Обслуживание favicon
+app.get('/favicon.ico', (req, res) => {
+    res.sendFile(join(__dirname, 'frontend', 'images', 'favicon', 'favicon.ico'));
+});
+
+// Обслуживание apple-touch-icon
+app.get('/apple-touch-icon.png', (req, res) => {
+    res.sendFile(join(__dirname, 'frontend', 'images', 'favicon', 'apple-touch-icon.png'));
+});
+
+app.get('/apple-touch-icon-precomposed.png', (req, res) => {
+    res.sendFile(join(__dirname, 'frontend', 'images', 'favicon', 'apple-touch-icon.png'));
+});
+
 app.listen(PORT, () => {
   console.log('=========================================');
   console.log('🍽️  Gourmet Restaurant Server Started!');

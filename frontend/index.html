@@ -1,36 +1,133 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru-RU">
 <head>
+    <!-- Основные мета-теги -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gourmet Restaurant - Премиальная кухня</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Gourmet Restaurant - Премиальный ресторан с изысканной кухней в Минске</title>
+    <meta name="description" content="Gourmet Restaurant - премиальный ресторан в Минске с изысканной кухней, авторскими блюдами и уютной атмосферой. Бронирование столиков онлайн, доставка, живая музыка по выходным.">
+    <meta name="keywords" content="ресторан Минск, изысканная кухня, премиум ресторан, бронирование столика, доставка еды, романтический ужин, банкеты, живая музыка, итальянская кухня, авторские блюда">
+    <meta name="author" content="Gourmet Restaurant">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    
+    <!-- Канонический URL -->
+    <link rel="canonical" href="https://gourmet-restaurant.onrender.com/">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gourmet-restaurant.onrender.com/">
+    <meta property="og:title" content="Gourmet Restaurant - Премиальный ресторан с изысканной кухней в Минске">
+    <meta property="og:description" content="Премиальный ресторан в Минске с изысканной кухней, авторскими блюдами и уютной атмосферой. Бронируйте столик онлайн!">
+    <meta property="og:image" content="https://gourmet-restaurant.onrender.com/images/hero-bg.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="Gourmet Restaurant">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://gourmet-restaurant.onrender.com/">
+    <meta property="twitter:title" content="Gourmet Restaurant - Премиальный ресторан с изысканной кухней в Минске">
+    <meta property="twitter:description" content="Премиальный ресторан в Минске с изысканной кухней, авторскими блюдами и уютной атмосферой.">
+    <meta property="twitter:image" content="https://gourmet-restaurant.onrender.com/images/hero-bg.jpg">
+    
+    <!-- Структурированные данные JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Gourmet Restaurant",
+        "description": "Премиальный ресторан с изысканной кухней, авторскими блюдами и уютной атмосферой",
+        "url": "https://gourmet-restaurant.onrender.com/",
+        "image": "https://gourmet-restaurant.onrender.com/images/hero-bg.jpg",
+        "telephone": "+375 (29) 123-45-67",
+        "email": "info@gourmet.by",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "ул. Гурмэ, 123",
+            "addressLocality": "Минск",
+            "addressCountry": "BY"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "53.9023",
+            "longitude": "27.5619"
+        },
+        "openingHours": [
+            "Mo-Su 10:00-22:00"
+        ],
+        "priceRange": "$$$",
+        "servesCuisine": ["Итальянская", "Европейская", "Авторская"],
+        "menu": "https://gourmet-restaurant.onrender.com/#menu",
+        "acceptsReservations": true,
+        "hasMenu": {
+            "@type": "Menu",
+            "url": "https://gourmet-restaurant.onrender.com/#menu"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "reviewCount": "156",
+            "bestRating": "5",
+            "worstRating": "1"
+        }
+    }
+    </script>
+    
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="mask-icon" href="/images/favicon/safari-pinned-tab.svg" color="#d4af37">
+    <meta name="msapplication-TileColor" content="#2c3e50">
+    <meta name="theme-color" content="#2c3e50">
+    
+    <!-- Preconnect для CDN -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Основной CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Предзагрузка критических ресурсов -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="js/app.js" as="script">
+    <link rel="preload" href="/images/hero-bg.jpg" as="image">
 </head>
 <body>
     <!-- Навигация -->
-    <nav class="navbar">
+    <nav class="navbar" role="navigation" aria-label="Основная навигация">
         <div class="nav-container">
             <div class="nav-logo">
-                <h2>Gourmet</h2>
+                <h1>Gourmet Restaurant</h1>
             </div>
+            <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
             <div class="nav-menu">
-                <a href="#home" class="nav-link">Главная</a>
-                <a href="#menu" class="nav-link">Меню</a>
-                <a href="#about" class="nav-link">О нас</a>
-                <a href="#reservation" class="nav-link">Бронирование</a>
-                <a href="#reviews" class="nav-link">Отзывы</a>
-                <a href="#contact" class="nav-link">Контакты</a>
+                <a href="#home" class="nav-link" aria-label="Перейти к главной секции">Главная</a>
+                <a href="#menu" class="nav-link" aria-label="Перейти к меню">Меню</a>
+                <a href="#about" class="nav-link" aria-label="Перейти к информации о ресторане">О нас</a>
+                <a href="#reservation" class="nav-link" aria-label="Перейти к бронированию столика">Бронирование</a>
+                <a href="#reviews" class="nav-link" aria-label="Перейти к отзывам">Отзывы</a>
+                <a href="#contact" class="nav-link" aria-label="Перейти к контактам">Контакты</a>
                 
                 <div class="nav-user-actions">
-                    <button class="cart-icon" onclick="app.toggleCart()">
-                        <i class="fas fa-shopping-cart"></i>
+                    <button class="cart-icon" onclick="app.toggleCart()" aria-label="Открыть корзину">
+                        <i class="fas fa-shopping-cart" aria-hidden="true"></i>
                         <span class="cart-count" id="cartCount">0</span>
                     </button>
                     
                     <div class="user-dropdown">
-                        <button class="user-btn" id="userBtn">
-                            <i class="fas fa-user"></i>
+                        <button class="user-btn" id="userBtn" aria-label="Открыть меню пользователя">
+                            <i class="fas fa-user" aria-hidden="true"></i>
                         </button>
                         <div class="dropdown-content">
                             <div id="userMenu">
@@ -41,81 +138,76 @@
                     </div>
                 </div>
             </div>
-            <div class="nav-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
         </div>
     </nav>
 
     <!-- Боковая панель корзины -->
-    <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-sidebar" id="cartSidebar" role="dialog" aria-label="Корзина покупок" aria-modal="true">
         <div class="cart-header">
-            <h3>Ваш заказ</h3>
-            <button class="close-cart" onclick="app.toggleCart()">&times;</button>
+            <h2>Ваш заказ</h2>
+            <button class="close-cart" onclick="app.toggleCart()" aria-label="Закрыть корзину">&times;</button>
         </div>
         <div class="cart-items" id="cartItems"></div>
         <div class="cart-total">
             <strong>Итого: <span id="cartTotal">0</span> руб.</strong>
         </div>
-        <button class="btn btn-primary btn-block" onclick="openOrderModal()">Оформить заказ</button>
+        <button class="btn btn-primary btn-block" onclick="openOrderModal()" aria-label="Оформить заказ">Оформить заказ</button>
     </div>
 
     <!-- Главная секция -->
-    <section id="home" class="hero">
+    <section id="home" class="hero" role="banner" aria-label="Главная секция">
         <div class="hero-content">
             <h1 class="hero-title">Gourmet Restaurant</h1>
             <p class="hero-subtitle">Искусство вкуса в каждом блюде</p>
             <div class="hero-buttons">
-                <button class="btn btn-primary" onclick="app.scrollToSection('menu')">Посмотреть меню</button>
-                <button class="btn btn-secondary" onclick="app.scrollToSection('reservation')">Забронировать стол</button>
+                <button class="btn btn-primary" onclick="app.scrollToSection('menu')" aria-label="Посмотреть меню">Посмотреть меню</button>
+                <button class="btn btn-secondary" onclick="app.scrollToSection('reservation')" aria-label="Забронировать столик">Забронировать стол</button>
             </div>
         </div>
-        <div class="hero-overlay"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
     </section>
 
     <!-- Меню -->
-    <section id="menu" class="menu-section">
+    <section id="menu" class="menu-section" aria-label="Меню ресторана">
         <div class="container">
             <h2 class="section-title">Наше меню</h2>
-            <div class="category-filters">
-                <button class="filter-btn active" data-category="all">Все</button>
-                <button class="filter-btn" data-category="main">Основные блюда</button>
-                <button class="filter-btn" data-category="salads">Салаты</button>
-                <button class="filter-btn" data-category="desserts">Десерты</button>
-                <button class="filter-btn" data-category="drinks">Напитки</button>
+            <div class="category-filters" role="tablist" aria-label="Фильтры категорий меню">
+                <button class="filter-btn active" data-category="all" role="tab" aria-selected="true">Все</button>
+                <button class="filter-btn" data-category="main" role="tab" aria-selected="false">Основные блюда</button>
+                <button class="filter-btn" data-category="salads" role="tab" aria-selected="false">Салаты</button>
+                <button class="filter-btn" data-category="desserts" role="tab" aria-selected="false">Десерты</button>
+                <button class="filter-btn" data-category="drinks" role="tab" aria-selected="false">Напитки</button>
             </div>
-            <div class="menu-grid" id="menuGrid">
+            <div class="menu-grid" id="menuGrid" role="list" aria-label="Список блюд">
                 <!-- Меню будет загружено через JavaScript -->
             </div>
         </div>
     </section>
 
     <!-- О ресторане -->
-    <section id="about" class="about-section">
+    <section id="about" class="about-section" aria-label="О нашем ресторане">
         <div class="container">
             <h2 class="section-title">О нашем ресторане</h2>
             <div class="about-content">
                 <div class="about-text">
                     <p>Gourmet Restaurant — это место, где встречаются изысканная кухня, уютная атмосфера и безупречный сервис. Наш шеф-повар создает уникальные блюда, сочетающие традиционные рецепты с современными тенденциями.</p>
-                    <div class="about-features">
-                        <div class="feature">
-                            <i class="fas fa-utensils"></i>
+                    <div class="about-features" role="list" aria-label="Особенности ресторана">
+                        <div class="feature" role="listitem">
+                            <i class="fas fa-utensils" aria-hidden="true"></i>
                             <span>Свежие продукты ежедневно</span>
                         </div>
-                        <div class="feature">
-                            <i class="fas fa-wine-glass-alt"></i>
+                        <div class="feature" role="listitem">
+                            <i class="fas fa-wine-glass-alt" aria-hidden="true"></i>
                             <span>Эксклюзивная винная карта</span>
                         </div>
-                        <div class="feature">
-                            <i class="fas fa-music"></i>
+                        <div class="feature" role="listitem">
+                            <i class="fas fa-music" aria-hidden="true"></i>
                             <span>Живая музыка по выходным</span>
                         </div>
                     </div>
                 </div>
                 <div class="about-image">
-                    <div class="image-placeholder">
+                    <div class="image-placeholder" aria-hidden="true">
                         <i class="fas fa-restaurant"></i>
                     </div>
                 </div>
@@ -124,114 +216,124 @@
     </section>
 
     <!-- Бронирование -->
-    <section id="reservation" class="reservation-section">
+    <section id="reservation" class="reservation-section" aria-label="Бронирование столика">
         <div class="container">
             <h2 class="section-title">Бронирование стола</h2>
-            <form class="reservation-form" id="reservationForm">
+            <form class="reservation-form" id="reservationForm" aria-label="Форма бронирования">
                 <div class="form-row">
                     <div class="form-group">
-                        <input type="text" placeholder="Ваше имя" required id="reservationName" data-validate="name" autocomplete="off">
+                        <label for="reservationName" class="visually-hidden">Ваше имя</label>
+                        <input type="text" placeholder="Ваше имя" required id="reservationName" data-validate="name" autocomplete="name">
                         <span class="validation-message"></span>
                     </div>
                     <div class="form-group">
-                        <input type="email" placeholder="Email" required id="reservationEmail" data-validate="email" autocomplete="off">
+                        <label for="reservationEmail" class="visually-hidden">Email</label>
+                        <input type="email" placeholder="Email" required id="reservationEmail" data-validate="email" autocomplete="email">
                         <span class="validation-message"></span>
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <input type="tel" placeholder="Телефон (+375XXXXXXXXX)" required id="reservationPhone" data-validate="phone" autocomplete="off">
+                        <label for="reservationPhone" class="visually-hidden">Телефон</label>
+                        <input type="tel" placeholder="Телефон (+375XXXXXXXXX)" required id="reservationPhone" data-validate="phone" autocomplete="tel">
                         <span class="validation-message"></span>
                     </div>
                     <div class="form-group">
+                        <label for="reservationGuests" class="visually-hidden">Количество гостей</label>
                         <input type="number" placeholder="Количество гостей" min="1" max="20" required id="reservationGuests" data-validate="guests" autocomplete="off">
                         <span class="validation-message"></span>
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
+                        <label for="reservationDate" class="visually-hidden">Дата бронирования</label>
                         <input type="date" required id="reservationDate" data-validate="date" autocomplete="off">
                         <span class="validation-message"></span>
                     </div>
                     <div class="form-group">
+                        <label for="reservationTime" class="visually-hidden">Время бронирования</label>
                         <input type="time" required id="reservationTime" data-validate="time" autocomplete="off">
                         <span class="validation-message"></span>
                     </div>
                 </div>
                 <div class="form-group">
+                    <label for="reservationNotes" class="visually-hidden">Дополнительные пожелания</label>
                     <textarea placeholder="Дополнительные пожелания..." id="reservationNotes" autocomplete="off"></textarea>
                 </div>
                 <div class="availability-check" id="availabilityCheck"></div>
-                <button type="submit" class="btn btn-primary">Забронировать стол</button>
+                <button type="submit" class="btn btn-primary" aria-label="Забронировать столик">Забронировать стол</button>
             </form>
         </div>
     </section>
 
     <!-- Отзывы -->
-    <section id="reviews" class="reviews-section">
+    <section id="reviews" class="reviews-section" aria-label="Отзывы клиентов">
         <div class="container">
             <h2 class="section-title">Отзывы наших гостей</h2>
-            <div class="reviews-grid" id="reviewsGrid">
+            <div class="reviews-grid" id="reviewsGrid" role="list" aria-label="Список отзывов">
                 <!-- Отзывы будут загружены через JavaScript -->
             </div>
             <div class="add-review-section">
                 <h3>Оставить отзыв</h3>
-                <form id="feedbackForm">
+                <form id="feedbackForm" aria-label="Форма отзыва">
                     <div class="form-row">
                         <div class="form-group">
-                            <input type="text" placeholder="Ваше имя" required id="feedbackName" data-validate="name" autocomplete="off">
+                            <label for="feedbackName" class="visually-hidden">Ваше имя</label>
+                            <input type="text" placeholder="Ваше имя" required id="feedbackName" data-validate="name" autocomplete="name">
                             <span class="validation-message"></span>
                         </div>
                         <div class="form-group">
-                            <input type="email" placeholder="Email" required id="feedbackEmail" data-validate="email" autocomplete="off">
+                            <label for="feedbackEmail" class="visually-hidden">Email</label>
+                            <input type="email" placeholder="Email" required id="feedbackEmail" data-validate="email" autocomplete="email">
                             <span class="validation-message"></span>
                         </div>
                     </div>
                     <div class="form-group">
+                        <label for="feedbackMessage" class="visually-hidden">Ваш отзыв</label>
                         <textarea placeholder="Ваш отзыв (минимум 10 символов)..." required id="feedbackMessage" data-validate="text" autocomplete="off"></textarea>
                         <span class="validation-message"></span>
                     </div>
                     <div class="rating">
                         <span>Оценка:</span>
-                        <div class="stars">
-                            <i class="far fa-star" data-rating="1"></i>
-                            <i class="far fa-star" data-rating="2"></i>
-                            <i class="far fa-star" data-rating="3"></i>
-                            <i class="far fa-star" data-rating="4"></i>
-                            <i class="far fa-star" data-rating="5"></i>
+                        <div class="stars" role="radiogroup" aria-label="Оценка от 1 до 5 звезд">
+                            <i class="far fa-star" data-rating="1" role="radio" aria-checked="false" tabindex="0" aria-label="1 звезда"></i>
+                            <i class="far fa-star" data-rating="2" role="radio" aria-checked="false" tabindex="0" aria-label="2 звезды"></i>
+                            <i class="far fa-star" data-rating="3" role="radio" aria-checked="false" tabindex="0" aria-label="3 звезды"></i>
+                            <i class="far fa-star" data-rating="4" role="radio" aria-checked="false" tabindex="0" aria-label="4 звезды"></i>
+                            <i class="far fa-star" data-rating="5" role="radio" aria-checked="false" tabindex="0" aria-label="5 звезд"></i>
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+                    <button type="submit" class="btn btn-primary" aria-label="Отправить отзыв">Отправить отзыв</button>
                 </form>
             </div>
         </div>
     </section>
 
     <!-- Контакты -->
-    <section id="contact" class="contact-section">
+    <section id="contact" class="contact-section" aria-label="Контактная информация">
         <div class="container">
             <h2 class="section-title">Контакты</h2>
             <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
+                <div class="contact-info" role="list" aria-label="Контактные данные">
+                    <div class="contact-item" role="listitem">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                         <span>ул. Гурмэ, 123, Минск</span>
                     </div>
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
+                    <div class="contact-item" role="listitem">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
                         <span>+375 (29) 123-45-67</span>
                     </div>
-                    <div class="contact-item">
-                        <i class="fas fa-clock"></i>
+                    <div class="contact-item" role="listitem">
+                        <i class="fas fa-clock" aria-hidden="true"></i>
                         <span>Ежедневно: 10:00 - 22:00</span>
                     </div>
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
+                    <div class="contact-item" role="listitem">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
                         <span>info@gourmet.by</span>
                     </div>
                 </div>
                 <div class="restaurant-image">
-                    <div class="image-placeholder">
+                    <div class="image-placeholder" aria-hidden="true">
                         <i class="fas fa-utensils fa-3x"></i>
                         <p>Наш уютный интерьер</p>
                     </div>
@@ -241,26 +343,34 @@
     </section>
 
     <!-- Футер -->
-    <footer class="footer">
+    <footer class="footer" role="contentinfo">
         <div class="container">
             <p>&copy; 2024 Gourmet Restaurant. Все права защищены.</p>
+            <p class="footer-links">
+                <a href="#home" aria-label="На главную">Главная</a> | 
+                <a href="#menu" aria-label="Меню">Меню</a> | 
+                <a href="#reservation" aria-label="Бронирование">Бронирование</a> | 
+                <a href="#contact" aria-label="Контакты">Контакты</a>
+            </p>
         </div>
     </footer>
 
     <!-- Модальные окна -->
     
     <!-- Окно входа -->
-    <div id="loginModal" class="modal">
+    <div id="loginModal" class="modal" role="dialog" aria-label="Вход в аккаунт" aria-modal="true">
         <div class="modal-content">
-            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <span class="close" onclick="closeLoginModal()" aria-label="Закрыть окно">&times;</span>
             <h3>Вход в аккаунт</h3>
-            <form id="loginForm">
+            <form id="loginForm" aria-label="Форма входа">
                 <div class="form-group">
-                    <input type="email" placeholder="Email" required id="loginEmail" data-validate="email" autocomplete="off">
+                    <label for="loginEmail" class="visually-hidden">Email</label>
+                    <input type="email" placeholder="Email" required id="loginEmail" data-validate="email" autocomplete="email">
                     <span class="validation-message"></span>
                 </div>
                 <div class="form-group">
-                    <input type="password" placeholder="Пароль" required id="loginPassword" autocomplete="off">
+                    <label for="loginPassword" class="visually-hidden">Пароль</label>
+                    <input type="password" placeholder="Пароль" required id="loginPassword" autocomplete="current-password">
                     <span class="validation-message"></span>
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">Войти</button>
@@ -270,25 +380,29 @@
     </div>
 
     <!-- Окно регистрации -->
-    <div id="registerModal" class="modal">
+    <div id="registerModal" class="modal" role="dialog" aria-label="Регистрация" aria-modal="true">
         <div class="modal-content">
-            <span class="close" onclick="closeRegisterModal()">&times;</span>
+            <span class="close" onclick="closeRegisterModal()" aria-label="Закрыть окно">&times;</span>
             <h3>Регистрация</h3>
-            <form id="registerForm">
+            <form id="registerForm" aria-label="Форма регистрации">
                 <div class="form-group">
-                    <input type="text" placeholder="Имя" required id="registerName" data-validate="name" autocomplete="off">
+                    <label for="registerName" class="visually-hidden">Имя</label>
+                    <input type="text" placeholder="Имя" required id="registerName" data-validate="name" autocomplete="name">
                     <span class="validation-message"></span>
                 </div>
                 <div class="form-group">
-                    <input type="email" placeholder="Email" required id="registerEmail" data-validate="email" autocomplete="off">
+                    <label for="registerEmail" class="visually-hidden">Email</label>
+                    <input type="email" placeholder="Email" required id="registerEmail" data-validate="email" autocomplete="email">
                     <span class="validation-message"></span>
                 </div>
                 <div class="form-group">
-                    <input type="tel" placeholder="Телефон (+375XXXXXXXXX)" required id="registerPhone" data-validate="phone" autocomplete="off">
+                    <label for="registerPhone" class="visually-hidden">Телефон</label>
+                    <input type="tel" placeholder="Телефон (+375XXXXXXXXX)" required id="registerPhone" data-validate="phone" autocomplete="tel">
                     <span class="validation-message"></span>
                 </div>
                 <div class="form-group">
-                    <input type="password" placeholder="Пароль" required id="registerPassword" autocomplete="off">
+                    <label for="registerPassword" class="visually-hidden">Пароль</label>
+                    <input type="password" placeholder="Пароль" required id="registerPassword" autocomplete="new-password">
                     <span class="validation-message"></span>
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">Зарегистрироваться</button>
@@ -298,27 +412,32 @@
     </div>
 
     <!-- Окно заказа -->
-    <div id="orderModal" class="modal">
+    <div id="orderModal" class="modal" role="dialog" aria-label="Оформление заказа" aria-modal="true">
         <div class="modal-content">
-            <span class="close" onclick="closeOrderModal()">&times;</span>
+            <span class="close" onclick="closeOrderModal()" aria-label="Закрыть окно">&times;</span>
             <h3>Оформление заказа</h3>
-            <form id="orderForm">
+            <form id="orderForm" aria-label="Форма оформления заказа">
                 <div class="form-group">
-                    <input type="text" placeholder="Ваше имя" required id="orderName" data-validate="name" autocomplete="off">
+                    <label for="orderName" class="visually-hidden">Ваше имя</label>
+                    <input type="text" placeholder="Ваше имя" required id="orderName" data-validate="name" autocomplete="name">
                     <span class="validation-message"></span>
                 </div>
                 <div class="form-group">
-                    <input type="email" placeholder="Email" required id="orderEmail" data-validate="email" autocomplete="off">
+                    <label for="orderEmail" class="visually-hidden">Email</label>
+                    <input type="email" placeholder="Email" required id="orderEmail" data-validate="email" autocomplete="email">
                     <span class="validation-message"></span>
                 </div>
                 <div class="form-group">
-                    <input type="tel" placeholder="Телефон (+375XXXXXXXXX)" required id="orderPhone" data-validate="phone" autocomplete="off">
+                    <label for="orderPhone" class="visually-hidden">Телефон</label>
+                    <input type="tel" placeholder="Телефон (+375XXXXXXXXX)" required id="orderPhone" data-validate="phone" autocomplete="tel">
                     <span class="validation-message"></span>
                 </div>
                 <div class="form-group">
-                    <textarea placeholder="Адрес доставки" id="orderAddress" autocomplete="off"></textarea>
+                    <label for="orderAddress" class="visually-hidden">Адрес доставки</label>
+                    <textarea placeholder="Адрес доставки" id="orderAddress" autocomplete="street-address"></textarea>
                 </div>
                 <div class="form-group">
+                    <label for="orderNotes" class="visually-hidden">Примечания к заказу</label>
                     <textarea placeholder="Примечания к заказу" id="orderNotes" autocomplete="off"></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">Подтвердить заказ</button>
@@ -327,52 +446,82 @@
     </div>
 
     <!-- Окно профиля -->
-    <div id="profileModal" class="modal profile-modal">
+    <div id="profileModal" class="modal profile-modal" role="dialog" aria-label="Мой профиль" aria-modal="true">
         <div class="modal-content">
-            <span class="close" onclick="closeProfileModal()">&times;</span>
+            <span class="close" onclick="closeProfileModal()" aria-label="Закрыть окно">&times;</span>
             <h3>Мой профиль</h3>
-            <div class="profile-tabs">
-                <button class="tab-btn active" onclick="openProfileTab('info')">Информация</button>
-                <button class="tab-btn" onclick="openProfileTab('orders')">Мои заказы</button>
-                <button class="tab-btn" onclick="openProfileTab('reservations')">Бронирования</button>
-                <button class="tab-btn" onclick="openProfileTab('reviews')">Мои отзывы</button>
+            <div class="profile-tabs" role="tablist" aria-label="Вкладки профиля">
+                <button class="tab-btn active" onclick="openProfileTab('info')" role="tab" aria-selected="true">Информация</button>
+                <button class="tab-btn" onclick="openProfileTab('orders')" role="tab" aria-selected="false">Мои заказы</button>
+                <button class="tab-btn" onclick="openProfileTab('reservations')" role="tab" aria-selected="false">Бронирования</button>
+                <button class="tab-btn" onclick="openProfileTab('reviews')" role="tab" aria-selected="false">Мои отзывы</button>
             </div>
             
-            <div id="profileInfo" class="profile-tab-content">
-                <form id="profileForm">
+            <div id="profileInfo" class="profile-tab-content" role="tabpanel">
+                <form id="profileForm" aria-label="Форма редактирования профиля">
                     <div class="form-group">
                         <label>Имя:</label>
-                        <input type="text" id="profileName" data-validate="name" autocomplete="off">
+                        <input type="text" id="profileName" data-validate="name" autocomplete="name">
                         <span class="validation-message"></span>
                     </div>
                     <div class="form-group">
                         <label>Email:</label>
-                        <input type="email" id="profileEmail" data-validate="email" autocomplete="off">
+                        <input type="email" id="profileEmail" data-validate="email" autocomplete="email">
                         <span class="validation-message"></span>
                     </div>
                     <div class="form-group">
                         <label>Телефон:</label>
-                        <input type="tel" id="profilePhone" data-validate="phone" autocomplete="off">
+                        <input type="tel" id="profilePhone" data-validate="phone" autocomplete="tel">
                         <span class="validation-message"></span>
                     </div>
                     <button type="submit" class="btn btn-primary">Сохранить изменения</button>
                 </form>
             </div>
             
-            <div id="profileOrders" class="profile-tab-content" style="display: none;">
-                <div class="profile-list" id="profileOrdersList"></div>
+            <div id="profileOrders" class="profile-tab-content" role="tabpanel" style="display: none;">
+                <div class="profile-list" id="profileOrdersList" role="list" aria-label="Список заказов"></div>
             </div>
             
-            <div id="profileReservations" class="profile-tab-content" style="display: none;">
-                <div class="profile-list" id="profileReservationsList"></div>
+            <div id="profileReservations" class="profile-tab-content" role="tabpanel" style="display: none;">
+                <div class="profile-list" id="profileReservationsList" role="list" aria-label="Список бронирований"></div>
             </div>
             
-            <div id="profileReviews" class="profile-tab-content" style="display: none;">
-                <div class="profile-list" id="profileReviewsList"></div>
+            <div id="profileReviews" class="profile-tab-content" role="tabpanel" style="display: none;">
+                <div class="profile-list" id="profileReviewsList" role="list" aria-label="Список отзывов"></div>
             </div>
         </div>
     </div>
 
+    <!-- Hidden h1 для SEO (основной заголовок уже в hero) -->
+    <div style="display: none;">
+        <h1>Gourmet Restaurant - Премиальный ресторан в Минске</h1>
+    </div>
+
+    <!-- Скрипт приложения -->
     <script src="js/app.js"></script>
+    
+    <!-- Lazy loading для изображений -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if ('IntersectionObserver' in window) {
+                const imageObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            if (img.dataset.src) {
+                                img.src = img.dataset.src;
+                                img.removeAttribute('data-src');
+                            }
+                            imageObserver.unobserve(img);
+                        }
+                    });
+                });
+                
+                document.querySelectorAll('img[data-src]').forEach(img => {
+                    imageObserver.observe(img);
+                });
+            }
+        });
+    </script>
 </body>
 </html>

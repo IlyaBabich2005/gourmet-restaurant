@@ -1089,3 +1089,230 @@ input[type="number"]::-webkit-inner-spin-button {
     background: #f8d7da;
     color: #721c24;
 }
+
+/* SEO оптимизация и доступность */
+
+/* Скрытые элементы для SEO и скринридеров */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Schema.org rich snippets styling */
+[itemscope] {
+    display: block;
+}
+
+/* Улучшение читаемости текста */
+.about-text p,
+.menu-item-description,
+.review-text,
+.contact-item span {
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+}
+
+/* Улучшение контрастности для доступности */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text-dark: #f8f9fa;
+        --text-light: #adb5bd;
+        --background-light: #212529;
+        --white: #343a40;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+    
+    .navbar,
+    .menu-item,
+    .review-card,
+    .contact-item,
+    .add-review-section,
+    .modal-content,
+    .admin-list-item {
+        background: var(--white);
+    }
+    
+    input,
+    textarea,
+    select {
+        background: #495057;
+        color: #f8f9fa;
+        border-color: #6c757d;
+    }
+    
+    .cart-sidebar {
+        background: var(--white);
+    }
+}
+
+/* Предотвращение смены размера шрифта при повороте устройства */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* Улучшение производительности */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Ленивая загрузка изображений */
+img[data-src] {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+img[data-src].loaded {
+    opacity: 1;
+}
+
+/* Улучшение фокуса для доступности */
+*:focus {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+button:focus,
+input:focus,
+textarea:focus,
+select:focus,
+a:focus {
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+}
+
+/* Улучшение читаемости длинного текста */
+p, li {
+    max-width: 75ch;
+}
+
+/* Улучшение доступности форм */
+.form-group label:not(.visually-hidden) {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+/* Хлебные крошки для SEO (если добавим в будущем) */
+.breadcrumb {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.breadcrumb a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+/* Стили для микроразметки */
+[itemprop="name"] {
+    font-weight: bold;
+}
+
+[itemprop="description"] {
+    color: var(--text-light);
+}
+
+/* Улучшение семантики списков */
+nav ul,
+.about-features,
+.contact-info {
+    list-style: none;
+}
+
+/* Оптимизация для мобильных устройств */
+@media (max-width: 768px) {
+    /* Улучшение touch targets для мобильных */
+    .btn,
+    .filter-btn,
+    .nav-link,
+    .add-to-cart-btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0.8rem 1.2rem;
+    }
+    
+    /* Улучшение читаемости текста на мобильных */
+    body {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.3rem;
+    }
+}
+
+/* Оптимизация загрузки шрифтов */
+@font-face {
+    font-display: swap;
+}
+
+/* Улучшение производительности анимаций */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Улучшение печати */
+@media print {
+    .navbar,
+    .hero-buttons,
+    .category-filters,
+    .add-to-cart-btn,
+    .add-review-section,
+    .nav-user-actions,
+    .footer-links {
+        display: none !important;
+    }
+    
+    .hero {
+        background: none !important;
+        color: #000 !important;
+        height: auto !important;
+    }
+    
+    .hero-overlay {
+        display: none !important;
+    }
+    
+    .menu-item {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+    
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+    
+    .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+}
